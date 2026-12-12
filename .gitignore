@@ -1,0 +1,30 @@
+
+# Environment variables and private credentials
+.env
+.env.*
+!.env.example
+
+# Local database configuration
+config/database.php
+
+# Database exports and backups
+*.sql
+*.sql.zip
+
+# Dependencies
+/vendor/
+/node_modules/
+
+# Logs
+*.log
+
+# Temporary files
+.DS_Store
+Thumbs.db
+*.tmp
+
+# Local uploads and generated files
+/uploads/
+
+# Temporary database connection test
+test-connection.php
