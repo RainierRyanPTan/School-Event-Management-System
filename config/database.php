@@ -1,23 +1,81 @@
+
 <?php
 
-$host     = getenv('DB_HOST') ?: 'localhost';
-$port     = getenv('DB_PORT') ?: '3306';
-$dbname   = getenv('DB_NAME') ?: 'school_event_management';
+/**
+ * DATABASE CONFIGURATION
+ * School Event Management System
+ *
+ * Establishes a secure PDO database connection.
+ *
+ * Database credentials are loaded from
+ * environment variables instead of hardcoded values.
+ */
+
+// ==========================================
+// 1. RETRIEVE DATABASE CONFIGURATION
+// ==========================================
+
+$host = getenv('DB_HOST') ?: '';
+$dbname = getenv('DB_NAME') ?: '';
 $username = getenv('DB_USER') ?: '';
-$password = getenv('DB_PASS') ?: '';
+$password = getenv('DB_PASSWORD') ?: '';
+$port = getenv('DB_PORT') ?: '3306';
+
+// ==========================================
+// 2. VALIDATE CONFIGURATION
+// ==========================================
+
+if (
+    $host === '' ||
+    $dbname === '' ||
+    $username === '' ||
+    $password === ''
+) {
+    error_log(
+        'Database configuration error: One or more required '
+        . 'database environment variables are missing.'
+    );
+
+    http_response_code(500);
+
+    exit(
+        'Application configuration error. '
+        . 'Please contact the system administrator.'
+    );
+}
+
+// ==========================================
+// 3. ESTABLISH PDO CONNECTION
+// ==========================================
 
 try {
+
+    $dsn = "mysql:host={$host};port={$port};dbname={$dbname};charset=utf8mb4";
+
     $pdo = new PDO(
-        "mysql:host=$host;port=$port;dbname=$dbname;charset=utf8mb4",
+        $dsn,
         $username,
         $password,
         [
             PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+
             PDO::ATTR_EMULATE_PREPARES => false
         ]
     );
+
 } catch (PDOException $e) {
-    error_log('Database connection failed: ' . $e->getMessage());
-    die('Unable to connect to the database. Please try again later.');
+
+    // Keep technical details in server logs only.
+    error_log(
+        'Database connection failed: ' . $e->getMessage()
+    );
+
+    http_response_code(500);
+
+    exit(
+        'Unable to connect to the database. '
+        . 'Please try again later.'
+    );
 }
