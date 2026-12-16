@@ -1,4 +1,3 @@
-
 <?php
 // Admin Sidebar Component
 
