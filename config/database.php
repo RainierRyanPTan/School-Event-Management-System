@@ -18,7 +18,7 @@ $host = getenv('DB_HOST') ?: 'mysql-student-management-ororochellefaye0226-dbce.
 $dbname = getenv('DB_NAME') ?: '';
 $username = getenv('DB_USER') ?: '';
 $password = getenv('DB_PASSWORD') ?: '';
-$port = getenv('DB_PORT') ?: '3306';
+$port = getenv('DB_PORT') ?: '15544';
 
 // ==========================================
 // 2. VALIDATE CONFIGURATION
