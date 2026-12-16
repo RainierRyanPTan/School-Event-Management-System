@@ -1,3 +1,4 @@
+RUN echo "display_errors=Off" > /usr/local/etc/php/conf.d/errors.ini
 FROM php:8.2-apache
 
 # pdo is already built in, so don't install it again
