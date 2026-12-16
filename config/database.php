@@ -15,9 +15,9 @@
 // ==========================================
 
 $host = getenv('DB_HOST') ?: 'mysql-student-management-ororochellefaye0226-dbce.h.aivencloud.com';
-$dbname = getenv('DB_NAME') ?: '';
-$username = getenv('DB_USER') ?: '';
-$password = getenv('DB_PASSWORD') ?: '';
+$dbname = getenv('DB_NAME') ?: 'defaultdb';
+$username = getenv('DB_USER') ?: 'avnadmin';
+$password = getenv('DB_PASSWORD') ?: 'AVNS_Lk4APtVPDAiu35Iymes';
 $port = getenv('DB_PORT') ?: '15544';
 
 // ==========================================
