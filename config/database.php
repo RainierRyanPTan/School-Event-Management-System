@@ -1,4 +1,3 @@
-
 <?php
 
 /**
@@ -15,33 +14,26 @@
 // 1. RETRIEVE DATABASE CONFIGURATION
 // ==========================================
 
-$host = getenv('DB_HOST') ?: 'localhost';
-$dbname = getenv('DB_NAME') ?: 'school_event_management';
-$username = getenv('DB_USER') ?: 'YOUR_DATABASE_USERNAME';
-$password = getenv('DB_PASSWORD') ?: 'YOUR_DATABASE_PASSWORD';
+$host = getenv('DB_HOST') ?: '';
+$dbname = getenv('DB_NAME') ?: '';
+$username = getenv('DB_USER') ?: '';
+$password = getenv('DB_PASSWORD') ?: '';
 $port = getenv('DB_PORT') ?: '3306';
 
 // ==========================================
 // 2. VALIDATE CONFIGURATION
 // ==========================================
 
-if (
-    $host === '' ||
-    $dbname === '' ||
-    $username === '' ||
-    $password === ''
-) {
-    error_log(
-        'Database configuration error: One or more required '
-        . 'database environment variables are missing.'
-    );
+$missing = array_filter(
+    ['DB_HOST', 'DB_NAME', 'DB_USER', 'DB_PASSWORD'],
+    fn ($key) => !getenv($key)
+);
 
+if ($missing) {
     http_response_code(500);
 
-    exit(
-        'Application configuration error. '
-        . 'Please contact the system administrator.'
-    );
+    // TEMPORARY: shows variable names only, never their values.
+    exit('Missing variables: ' . implode(', ', $missing));
 }
 
 // ==========================================
@@ -74,8 +66,6 @@ try {
 
     http_response_code(500);
 
-    exit(
-        'Unable to connect to the database. '
-        . 'Please try again later.'
-    );
+    // TEMPORARY: shows the error code for troubleshooting.
+    exit('Database error code: ' . $e->getCode());
 }
