@@ -15,8 +15,8 @@
 // 1. RETRIEVE DATABASE CONFIGURATION
 // ==========================================
 
-$host = getenv('DB_HOST') ?: '';
-$dbname = getenv('DB_NAME') ?: '';
+$host = getenv('DB_HOST') ?: 'localhost';
+$dbname = getenv('DB_NAME') ?: 'school_event_management';
 $username = getenv('DB_USER') ?: '';
 $password = getenv('DB_PASSWORD') ?: '';
 $port = getenv('DB_PORT') ?: '3306';
