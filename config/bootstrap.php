@@ -1,4 +1,17 @@
+
 <?php
+
+/**
+ * APPLICATION BOOTSTRAP
+ * School Event Management System
+ *
+ * Initializes application configuration,
+ * repositories, and business logic services.
+ */
+
+// ==========================================
+// 1. LOAD CONFIGURATION
+// ==========================================
 
 // SESSION CONFIGURATION
 require_once __DIR__ . '/session.php';
