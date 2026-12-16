@@ -1,10 +1,10 @@
 <?php
 
-$host = getenv('DB_HOST') ?: 'mysql-student-management-ororochellefaye0226-dbce.h.aivencloud.com';
-$dbname = getenv('DB_NAME') ?: 'defaultdb';
-$username = getenv('DB_USER') ?: 'avnadmin';
-$password = getenv('DB_PASSWORD') ?: 'AVNS_Lk4APtVPDAiu35Iymes';
-$port = getenv('DB_PORT') ?: '15544';
+$host = getenv('DB_HOST') ?: '';
+$dbname = getenv('DB_NAME') ?: '';
+$username = getenv('DB_USER') ?: '';
+$password = getenv('DB_PASSWORD') ?: '';
+$port = getenv('DB_PORT') ?: '3306';
 
 $missing = array_filter(
     ['DB_HOST', 'DB_NAME', 'DB_USER', 'DB_PASSWORD'],
