@@ -1,4 +1,3 @@
-
 <?php
 // Student Sidebar Component
 
