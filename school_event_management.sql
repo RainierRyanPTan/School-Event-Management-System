@@ -7,7 +7,7 @@ SET SESSION sql_require_primary_key = 0; --my additional of code = removal
 -- Generation Time: Dec 13, 2026 at 09:51 PM
 -- Server version: 9.1.0
 -- PHP Version: 8.3.14
-USE defaultdb;
+USE defaultdb; --aiven connection
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
 SET time_zone = "+00:00";
