@@ -17,6 +17,11 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 
 if (!verifyCsrfRequest()) {
 
+    // TEMPORARY: remove after fixing the login problem.
+    error_log('CSRF check: cookie=' . (isset($_COOKIE[session_name()]) ? 'yes' : 'no')
+        . ' posted=' . (empty($_POST['csrf_token']) ? 'no' : 'yes')
+        . ' saved=' . (empty($_SESSION['csrf_token']) ? 'no' : 'yes'));
+
     $_SESSION['auth_error'] =
         'Your session expired or the security token is invalid. Please try again.';
 
