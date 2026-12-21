@@ -9,6 +9,8 @@ RUN echo "display_errors=Off" > /usr/local/etc/php/conf.d/errors.ini
 # silences the AH00558 ServerName message
 RUN echo "ServerName localhost" >> /etc/apache2/apache2.conf
 
+RUN printf "log_errors=On\nerror_log=/dev/stderr\n" > /usr/local/etc/php/conf.d/logging.ini
+
 RUN a2enmod rewrite
 COPY . /var/www/html/
 RUN chown -R www-data:www-data /var/www/html
