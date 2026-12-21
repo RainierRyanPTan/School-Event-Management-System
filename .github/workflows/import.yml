@@ -1,0 +1,18 @@
+name: Import database
+on: workflow_dispatch
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Import to Aiven
+        env:
+          MYSQL_HOST: ${{ secrets.DB_HOST }}
+          MYSQL_TCP_PORT: ${{ secrets.DB_PORT }}
+          DB_USER: ${{ secrets.DB_USER }}
+          MYSQL_PWD: ${{ secrets.DB_PASSWORD }}
+        run: |
+          sed -E '/^(CREATE DATABASE|USE )/Id' school_event_management.sql > import.sql
+          mysql -u "$DB_USER" --ssl-mode=VERIFY_CA --ssl-ca=ca.pem defaultdb < import.sql
+          mysql -u "$DB_USER" --ssl-mode=VERIFY_CA --ssl-ca=ca.pem defaultdb -e "SHOW TABLES;"
