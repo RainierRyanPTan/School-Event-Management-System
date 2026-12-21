@@ -1,32 +1,8 @@
-USE defaultdb; --aiven connection
-SET SESSION sql_require_primary_key = 0; --my additional of code = removal
--- phpMyAdmin SQL Dump
--- version 5.2.1
--- https://www.phpmyadmin.net/
---
--- Host: 127.0.0.1:3306
--- Generation Time: Dec 13, 2026 at 09:51 PM
--- Server version: 9.1.0
--- PHP Version: 8.3.14
+USE defaultdb;
+SET FOREIGN_KEY_CHECKS = 0;
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
-START TRANSACTION;
 SET time_zone = "+00:00";
-
-
-/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
-/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
-/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
-/*!40101 SET NAMES utf8mb4 */;
-
---
--- Database: `school_event_management`
---
-
--- --------------------------------------------------------
-
---
--- Table structure for table `attendance`
---
+SET NAMES utf8mb4;
 
 DROP TABLE IF EXISTS `attendance`;
 CREATE TABLE IF NOT EXISTS `attendance` (
@@ -40,12 +16,6 @@ CREATE TABLE IF NOT EXISTS `attendance` (
   KEY `fk_attendance_marker` (`marked_by`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- --------------------------------------------------------
-
---
--- Table structure for table `categories`
---
-
 DROP TABLE IF EXISTS `categories`;
 CREATE TABLE IF NOT EXISTS `categories` (
   `id` int NOT NULL AUTO_INCREMENT,
@@ -56,18 +26,8 @@ CREATE TABLE IF NOT EXISTS `categories` (
   UNIQUE KEY `name` (`name`)
 ) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
---
--- Dumping data for table `categories`
---
-
 INSERT INTO `categories` (`id`, `name`, `description`, `created_at`) VALUES
 (1, 'Laro ng Lahi', 'a game for oldies', '2026-12-12 16:26:23');
-
--- --------------------------------------------------------
-
---
--- Table structure for table `events`
---
 
 DROP TABLE IF EXISTS `events`;
 CREATE TABLE IF NOT EXISTS `events` (
@@ -90,12 +50,6 @@ CREATE TABLE IF NOT EXISTS `events` (
   KEY `fk_events_creator` (`created_by`)
 ) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- --------------------------------------------------------
-
---
--- Table structure for table `notifications`
---
-
 DROP TABLE IF EXISTS `notifications`;
 CREATE TABLE IF NOT EXISTS `notifications` (
   `id` int NOT NULL AUTO_INCREMENT,
@@ -110,12 +64,6 @@ CREATE TABLE IF NOT EXISTS `notifications` (
   KEY `fk_notifications_user` (`user_id`),
   KEY `fk_notifications_event` (`event_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
--- --------------------------------------------------------
-
---
--- Table structure for table `registrations`
---
 
 DROP TABLE IF EXISTS `registrations`;
 CREATE TABLE IF NOT EXISTS `registrations` (
@@ -138,12 +86,6 @@ CREATE TABLE IF NOT EXISTS `registrations` (
   UNIQUE KEY `unique_student_event` (`user_id`,`event_id`),
   KEY `fk_registrations_event` (`event_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
--- --------------------------------------------------------
-
---
--- Table structure for table `users`
---
 
 DROP TABLE IF EXISTS `users`;
 CREATE TABLE IF NOT EXISTS `users` (
@@ -170,19 +112,9 @@ CREATE TABLE IF NOT EXISTS `users` (
   UNIQUE KEY `student_id` (`student_id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
---
--- Dumping data for table `users`
---
-
 INSERT INTO `users` (`id`, `first_name`, `middle_name`, `last_name`, `username`, `email`, `password`, `role`, `student_id`, `contact_number`, `course`, `year_level`, `section`, `department`, `status`, `created_at`, `updated_at`) VALUES
 (2, 'Rainier Ryan', 'Paches', 'Tan', 'Blerd', 'rainierryanptan@gmail.com', '$2y$10$2XG05iwruWxT3dT6.H6pxOUm1LwUXD3mzvo2Ko8c1pnoUGIdVlDQ.', 'admin', '64482', '09106225190', 'BSIT', '3', '1', 'Department of Engineering', 'active', '2026-12-12 15:17:46', '2026-12-12 15:51:07'),
 (3, 'Mic', 'Dondon', 'Test', 'Tester', 'test@gmail.com', '$2y$10$jXQn6BReBLJsGnIzNFpMReAxSWgjS9RpjRCiM6inw9VHZb0lL1OTW', 'student', '12345', '09123456789', 'BSIT', '2', '4', 'Department of Engineering', 'active', '2026-12-12 16:09:48', '2026-12-12 16:10:23');
-
--- --------------------------------------------------------
-
---
--- Table structure for table `venues`
---
 
 DROP TABLE IF EXISTS `venues`;
 CREATE TABLE IF NOT EXISTS `venues` (
@@ -196,40 +128,22 @@ CREATE TABLE IF NOT EXISTS `venues` (
   UNIQUE KEY `name` (`name`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
---
--- Constraints for dumped tables
---
-
---
--- Constraints for table `attendance`
---
 ALTER TABLE `attendance`
   ADD CONSTRAINT `fk_attendance_marker` FOREIGN KEY (`marked_by`) REFERENCES `users` (`id`) ON DELETE SET NULL ON UPDATE CASCADE,
   ADD CONSTRAINT `fk_attendance_registration` FOREIGN KEY (`registration_id`) REFERENCES `registrations` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
 
---
--- Constraints for table `events`
---
 ALTER TABLE `events`
   ADD CONSTRAINT `fk_events_category` FOREIGN KEY (`category_id`) REFERENCES `categories` (`id`) ON DELETE SET NULL ON UPDATE CASCADE,
   ADD CONSTRAINT `fk_events_creator` FOREIGN KEY (`created_by`) REFERENCES `users` (`id`) ON DELETE SET NULL ON UPDATE CASCADE,
   ADD CONSTRAINT `fk_events_venue` FOREIGN KEY (`venue_id`) REFERENCES `venues` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 
---
--- Constraints for table `notifications`
---
 ALTER TABLE `notifications`
   ADD CONSTRAINT `fk_notifications_event` FOREIGN KEY (`event_id`) REFERENCES `events` (`id`) ON DELETE SET NULL ON UPDATE CASCADE,
   ADD CONSTRAINT `fk_notifications_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
 
---
--- Constraints for table `registrations`
---
 ALTER TABLE `registrations`
   ADD CONSTRAINT `fk_registrations_event` FOREIGN KEY (`event_id`) REFERENCES `events` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
   ADD CONSTRAINT `fk_registrations_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
-COMMIT;
 
-/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
-/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
-/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
+SET FOREIGN_KEY_CHECKS = 1;
+SHOW TABLES;
