@@ -1,6 +1,4 @@
 RewriteEngine On
-
-# /login -> /auth/login.php
 RewriteRule ^login/?$ auth/login.php [L]
 
 # Hide .php from any page (e.g. /student/dashboard)
