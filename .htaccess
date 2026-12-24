@@ -1,10 +1,16 @@
 RewriteEngine On
-RewriteRule ^login/?$ auth/login.php [L]
 
-# Hide .php from any page (e.g. /student/dashboard)
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteCond %{REQUEST_FILENAME}.php -f
-RewriteRule ^(.*)$ $1.php [L]
-
-RewriteCond %{THE_REQUEST} \s/index\.php[\s?] [NC]
+# /index.php -> /
+RewriteCond %{REQUEST_METHOD} GET
 RewriteRule ^index\.php$ / [R=301,L]
+
+# Any other /page.php -> /page (GET only, so login and register forms still work)
+RewriteCond %{REQUEST_METHOD} GET
+RewriteCond %{THE_REQUEST} \s/+(.+?)\.php[\s?] [NC]
+RewriteRule ^ /%1 [R=301,L]
+
+# Serve /page from page.php
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteRule ^(.+)$ $1.php [L]
