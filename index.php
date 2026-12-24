@@ -1,8 +1,6 @@
 <?php
 // School Event Management System
 // Presentation Layer - Main Entry Point
-//add 
-<meta name="google-site-verification" content="YOUR_CODE_HERE">
 
 $systemName = "School Event Management System";
 ?>
